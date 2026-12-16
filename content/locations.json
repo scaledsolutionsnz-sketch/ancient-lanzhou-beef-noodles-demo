@@ -1,42 +1,84 @@
 {
   "auckland": {
-    "slug": "auckland", "name_en": "Auckland", "name_zh": "奥克兰",
+    "slug": "auckland",
+    "name_en": "Auckland",
+    "name_zh": "奥克兰",
     "address_en": "2 Morrow Street, Newmarket, Auckland 1023",
     "address_zh": "2 Morrow Street, Newmarket, Auckland 1023",
-    "phone": "029 0400 1215", "phone_display": "029 0400 1215",
+    "phone": "029 0400 1215",
+    "phone_display": "029 0400 1215",
     "email": "auckland@ancientlanzhou.co.nz",
     "maps_query": "Ancient Lanzhou Beef Noodles, 2 Morrow Street, Newmarket, Auckland 1023",
     "hours_en": [
-      { "days": "Monday, Tuesday", "time": "11am to 9pm" },
-      { "days": "Wednesday", "time": "11am to 2:30pm" },
-      { "days": "Thursday to Sunday", "time": "11am to 9pm" }
+      {
+        "days": "Monday, Tuesday",
+        "time": "11am to 9pm"
+      },
+      {
+        "days": "Wednesday",
+        "time": "11am to 2:30pm"
+      },
+      {
+        "days": "Thursday to Sunday",
+        "time": "11am to 9pm"
+      }
     ],
     "hours_zh": [
-      { "days": "周一、周二", "time": "上午11:00 至 晚上9:00" },
-      { "days": "周三", "time": "上午11:00 至 下午2:30" },
-      { "days": "周四至周日", "time": "上午11:00 至 晚上9:00" }
+      {
+        "days": "周一、周二",
+        "time": "上午11:00 至 晚上9:00"
+      },
+      {
+        "days": "周三",
+        "time": "上午11:00 至 下午2:30"
+      },
+      {
+        "days": "周四至周日",
+        "time": "上午11:00 至 晚上9:00"
+      }
     ],
     "order_links": [
-      { "label": "Uber Eats", "url": "https://www.ubereats.com/nz" },
-      { "label": "DoorDash", "url": "https://www.doordash.com/en-NZ" }
+      {
+        "label": "Uber Eats",
+        "url": "https://www.ubereats.com/nz/store/ancient-lanzhou-beef-noodles-newmarket/Y30Su_rwW-CyOQq99Grp0g"
+      },
+      {
+        "label": "DoorDash",
+        "url": "https://www.doordash.com/store/ancient-lanzhou-beef-noodles-%E4%B8%8A%E5%8F%A4%E9%87%91%E5%9F%8E%E5%85%B0%E5%B7%9E%E7%89%9B%E8%82%89%E9%9D%A2-auckland-40273087/94040830/"
+      }
     ]
   },
   "christchurch": {
-    "slug": "christchurch", "name_en": "Christchurch", "name_zh": "基督城",
+    "slug": "christchurch",
+    "name_en": "Christchurch",
+    "name_zh": "基督城",
     "address_en": "104 Riccarton Road, Riccarton, Christchurch 8041",
     "address_zh": "104 Riccarton Road, Riccarton, Christchurch 8041",
-    "phone": "03 357 1199", "phone_display": "03 357 1199",
+    "phone": "03 357 1199",
+    "phone_display": "03 357 1199",
     "email": "christchurch@ancientlanzhou.co.nz",
     "maps_query": "Ancient Lanzhou Beef Noodles, 104 Riccarton Road, Riccarton, Christchurch 8041",
     "hours_en": [
-      { "days": "Every day", "time": "11am to 9pm" }
+      {
+        "days": "Every day",
+        "time": "11am to 9pm"
+      }
     ],
     "hours_zh": [
-      { "days": "每天", "time": "上午11:00 至 晚上9:00" }
+      {
+        "days": "每天",
+        "time": "上午11:00 至 晚上9:00"
+      }
     ],
     "order_links": [
-      { "label": "Uber Eats", "url": "https://www.ubereats.com/nz" },
-      { "label": "Delivereasy", "url": "https://www.delivereasy.co.nz" }
+      {
+        "label": "Uber Eats",
+        "url": "https://www.ubereats.com/nz/store/ancient-lanzhou-beef-noodles/PURFSU-QRNKQwPR41eXkOQ"
+      },
+      {
+        "label": "DoorDash",
+        "url": "https://www.doordash.com/store/ancient-lanzhou-beef-noodles---104-riccarton-road-christchurch-35255001/74939146/"
+      }
     ]
   }
 }

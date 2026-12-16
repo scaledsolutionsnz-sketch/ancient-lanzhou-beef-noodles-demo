@@ -255,7 +255,7 @@ body.lang-zh .info-label{letter-spacing:.1em}
 /* ---------- Footer ---------- */
 .footer{background:#0f0b08;border-top:1px solid var(--line);padding:56px 0 26px}
 .foot-grid{display:grid;grid-template-columns:1fr;gap:34px}
-@media(min-width:720px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
+@media(min-width:720px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr .8fr}}
 .foot-logo{width:230px;height:auto;margin-bottom:16px}
 .foot-brand .seal{width:44px;height:44px;border:1.5px solid var(--gold);border-radius:9px;display:grid;place-items:center;font-family:"Noto Serif SC",var(--serif);color:var(--gold-2);font-size:1.3rem;margin-bottom:14px}
 .foot-brand p{color:var(--muted);font-size:.9rem;max-width:34ch}
