@@ -9,7 +9,8 @@
     "story": "Our Story",
     "gallery": "Gallery",
     "visit": "Visit Us",
-    "order": "Order Online"
+    "order": "Order Online",
+    "faq": "FAQ"
   },
   "lang_toggle": "中文",
   "entry": {
@@ -40,7 +41,7 @@
     "kicker": "Our Story",
     "title": "The taste of the old Golden City",
     "body1": "Ancient Lanzhou (上古金城) brings the century-old craft of Lanzhou beef noodle soup to New Zealand. Every bowl begins with a broth simmered for hours with beef bone and spices, finished with noodles pulled fresh by hand for each order.",
-    "body2": "One clear broth, two white radish, three red chilli oil, four green coriander and garlic sprouts, five golden noodles — the five colours that define a real bowl of Lanzhou beef noodles.",
+    "body2": "One clear broth, two white radish, three red chilli oil, four green coriander and garlic sprouts, five golden noodles: the five colours that define a real bowl of Lanzhou beef noodles.",
     "point1": "Broth simmered from scratch every day",
     "point2": "Noodles hand-pulled to order in eight shapes",
     "point3": "Halal-friendly beef, no artificial stock"
@@ -59,7 +60,7 @@
     "phone_label": "Phone",
     "order_label": "Order Online",
     "directions": "Get Directions",
-    "order_intro": "Skip the queue — order for pick-up or delivery:",
+    "order_intro": "Skip the queue, order for pick-up or delivery:",
     "switch_hint": "Looking for our other restaurant?",
     "switch_cta": "Switch location"
   },
@@ -78,6 +79,49 @@
     "auckland": "Auckland",
     "christchurch": "Christchurch"
   },
-  "draft_banner": "Working draft — Chinese copy is placeholder and menu content is illustrative until finalised.",
-  "back_home": "Back to location select"
+  "draft_banner": "Working draft: Chinese copy is placeholder and menu content is illustrative until finalised.",
+  "back_home": "Back to location select",
+  "faq": {
+    "kicker": "Questions",
+    "title": "Frequently asked questions",
+    "sub": "About our {city} restaurant.",
+    "items": [
+      {
+        "q": "Where is Ancient Lanzhou in {city}?",
+        "a": "We're at {address}, {area}. The map in the Visit section above gives directions."
+      },
+      {
+        "q": "What are your opening hours in {city}?",
+        "a": "{hours}."
+      },
+      {
+        "q": "Can I order takeaway or delivery in {city}?",
+        "a": "Yes. Order for pick-up or delivery through Uber Eats or DoorDash with the Order Online buttons, or call us on {phone}."
+      },
+      {
+        "q": "What is Lanzhou beef noodle soup?",
+        "a": "It's the signature dish of Lanzhou in north-west China: a clear beef broth simmered for hours with beef bone and spices, hand-pulled noodles, white radish, red chilli oil, and green coriander and garlic sprouts."
+      },
+      {
+        "q": "Are your noodles hand-pulled?",
+        "a": "Yes. Our noodles are pulled by hand for each order, in eight shapes from extra thin to belt wide. Just tell us which shape you'd like when you order."
+      },
+      {
+        "q": "Do you have vegetarian options?",
+        "a": "Yes, including stir-fried noodles with vegetables, steamed vegetable buns, vegetable dumplings, and tomato and scrambled egg on noodles or rice. Please tell our staff about any dietary needs."
+      },
+      {
+        "q": "Can I make my noodles less spicy?",
+        "a": "Yes. Spice levels can be adjusted on request. Please tell our staff about any allergies too."
+      },
+      {
+        "q": "What else is on the menu besides noodle soup?",
+        "a": "Stir-fries on hand-pulled noodles or rice, fried noodles and fried rice, hand-made dumplings and steamed buns, lamb skewers, and stir-fried cumin lamb or stewed pork in flat bread. The full {city} menu is above."
+      },
+      {
+        "q": "Where are your restaurants?",
+        "a": "We have two: 2 Morrow Street, Newmarket, Auckland, and 104 Riccarton Road, Riccarton, Christchurch. Each has its own menu, and you can switch between them at the top of the page."
+      }
+    ]
+  }
 }

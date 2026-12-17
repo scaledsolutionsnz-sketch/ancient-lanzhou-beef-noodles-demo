@@ -1,4 +1,4 @@
-/* Ancient Lanzhou 上古金城 — bilingual, two-location app */
+/* Ancient Lanzhou 上古金城: bilingual, two-location app */
 (function () {
   "use strict";
 
@@ -198,6 +198,58 @@
     $("#fHours").innerHTML = hoursHtml;
   }
 
+
+  /* ---------- FAQ (17 Dec 2026) ----------
+     Questions live in ui-*.json (faq.items) with {city} {address} {area}
+     {phone} {hours} filled from locations.json, so each location and language
+     gets its own answers. The same answers go into the FAQPage structured data. */
+  function hoursText(L, lang) {
+    var hours = lang === "zh" ? L.hours_zh : L.hours_en;
+    return hours.map(function (h) { return h.days + (lang === "zh" ? " " : ": ") + h.time; }).join(lang === "zh" ? "；" : "; ");
+  }
+  function faqItems() {
+    var lang = state.lang, L = cache.locations[state.location], dict = ui();
+    var vals = {
+      city: cityName(state.location, lang),
+      address: lang === "zh" ? L.address_zh : L.address_en,
+      area: lang === "zh" ? L.area_zh : L.area_en,
+      phone: L.phone_display,
+      hours: hoursText(L, lang)
+    };
+    var fill = function (s) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return vals[k] != null ? vals[k] : m; }); };
+    return { sub: fill(dict.faq.sub), items: dict.faq.items.map(function (it) { return { q: fill(it.q), a: fill(it.a) }; }) };
+  }
+  function renderFAQ() {
+    var list = $("#faqList"); if (!list) return;
+    var f = faqItems();
+    if ($("#faqSub")) $("#faqSub").textContent = f.sub;
+    list.innerHTML = f.items.map(function (it, i) {
+      return '<details class="faq-item"' + (i === 0 ? " open" : "") + '><summary><span>' + esc(it.q) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><p>' + esc(it.a) + '</p></details>';
+    }).join("");
+  }
+  function structuredData() {
+    var L = cache.locations[state.location], lang = state.lang, dict = ui();
+    var base = location.origin, url = base + routeUrl(state.location, lang);
+    var rest = {
+      "@type": "Restaurant",
+      "@id": base + "/" + state.location + "#restaurant",
+      "name": "Ancient Lanzhou Beef Noodles 上古金城 (" + L.name_en + ")",
+      "url": url,
+      "telephone": "+64" + L.phone.replace(/\s/g, "").replace(/^0/, ""),
+      "servesCuisine": ["Chinese", "Lanzhou beef noodles", "Hand-pulled noodles"],
+      "hasMenu": url + "#menu",
+      "acceptsReservations": false,
+      "address": { "@type": "PostalAddress", "streetAddress": L.postal.street, "addressLocality": L.postal.locality, "addressRegion": L.postal.region, "postalCode": L.postal.code, "addressCountry": "NZ" },
+      "geo": { "@type": "GeoCoordinates", "latitude": L.geo.lat, "longitude": L.geo.lng },
+      "openingHoursSpecification": L.hours_spec.map(function (h) { return { "@type": "OpeningHoursSpecification", "dayOfWeek": h.days, "opens": h.opens, "closes": h.closes }; }),
+      "sameAs": ["https://www.instagram.com/ancientlanzhoubeef/"]
+    };
+    var faq = { "@type": "FAQPage", "inLanguage": dict.html_lang, "mainEntity": faqItems().items.map(function (it) {
+      return { "@type": "Question", "name": it.q, "acceptedAnswer": { "@type": "Answer", "text": it.a } };
+    }) };
+    var el = $("#ld"); if (el) el.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [rest, faq] });
+  }
+
   /* ---------- SEO ---------- */
   function updateSEO() {
     var dict = ui(), L = cache.locations[state.location];
@@ -205,7 +257,7 @@
     var brand = dict.brand, cn = dict.brand_cn, tag = dict.tagline;
     document.title = brand + " " + (state.lang === "zh" ? "" : "上古金城 ") + "· " + city + " | " + tag;
     var descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute("content", brand + " · " + city + " — " + tag + ". " + (dict.menu.sub || "").replace(/\{city\}/g, city));
+    if (descEl) descEl.setAttribute("content", brand + " · " + city + ": " + tag + ". " + (dict.menu.sub || "").replace(/\{city\}/g, city));
     document.documentElement.lang = dict.html_lang;
     var he = $("#hreflang-en"), hz = $("#hreflang-zh"), can = $("#canonical");
     if (he) he.href = routeUrl(state.location, "en");
@@ -225,7 +277,9 @@
     if ($("#locPillName")) $("#locPillName").textContent = cityName(state.location, state.lang);
     renderMenu(cache.menus[state.location]);
     renderVisit();
+    renderFAQ();
     updateSEO();
+    structuredData();
   }
 
   /* ---------- show / navigate ---------- */
@@ -326,7 +380,7 @@
   loadCore().then(function () {
     wire();
     var r = parseRoute();
-    // Start language from the URL, then last choice, then browser — but always
+    // Start language from the URL, then last choice, then browser, but always
     // show the location + language chooser on every page load / refresh.
     state.lang = r.lang || savedLang();
     if (r.location) state.location = r.location; // pre-select for the switcher

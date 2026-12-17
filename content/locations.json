@@ -46,6 +46,39 @@
         "label": "DoorDash",
         "url": "https://www.doordash.com/store/ancient-lanzhou-beef-noodles-%E4%B8%8A%E5%8F%A4%E9%87%91%E5%9F%8E%E5%85%B0%E5%B7%9E%E7%89%9B%E8%82%89%E9%9D%A2-auckland-40273087/94040830/"
       }
+    ],
+    "area_en": "in Newmarket, a short walk from Westfield Newmarket",
+    "area_zh": "位于纽马克特（Newmarket），步行即可到达 Westfield Newmarket 购物中心",
+    "geo": {
+      "lat": -36.8703913,
+      "lng": 174.7769889
+    },
+    "postal": {
+      "street": "2 Morrow Street",
+      "locality": "Newmarket",
+      "region": "Auckland",
+      "code": "1023"
+    },
+    "hours_spec": [
+      {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "11:00",
+        "closes": "21:00"
+      },
+      {
+        "days": [
+          "Wednesday"
+        ],
+        "opens": "11:00",
+        "closes": "14:30"
+      }
     ]
   },
   "christchurch": {
@@ -78,6 +111,33 @@
       {
         "label": "DoorDash",
         "url": "https://www.doordash.com/store/ancient-lanzhou-beef-noodles---104-riccarton-road-christchurch-35255001/74939146/"
+      }
+    ],
+    "area_en": "on Riccarton Road in Riccarton, near Westfield Riccarton",
+    "area_zh": "位于 Riccarton 区 Riccarton Road，靠近 Westfield Riccarton 购物中心",
+    "geo": {
+      "lat": -43.5296284,
+      "lng": 172.6006068
+    },
+    "postal": {
+      "street": "104 Riccarton Road",
+      "locality": "Riccarton",
+      "region": "Christchurch",
+      "code": "8041"
+    },
+    "hours_spec": [
+      {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "11:00",
+        "closes": "21:00"
       }
     ]
   }

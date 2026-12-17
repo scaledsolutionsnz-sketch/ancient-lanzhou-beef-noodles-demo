@@ -268,3 +268,16 @@ body.lang-zh .info-label{letter-spacing:.1em}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-bg{transform:none}}
+
+/* FAQ (17 Dec 2026) */
+.faq-wrap{max-width:860px}
+.faq-list{display:grid;gap:12px;margin-top:8px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:rgba(20,15,11,.45);transition:border-color .2s}
+.faq-item[open]{border-color:rgba(201,162,75,.45)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;font-weight:600;color:var(--ink);font-size:1rem;line-height:1.4}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary svg{width:18px;height:18px;flex:0 0 18px;color:var(--gold);transition:transform .2s}
+.faq-item[open] summary svg{transform:rotate(180deg)}
+.faq-item summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:14px}
+.faq-item p{padding:0 20px 18px;color:var(--muted);line-height:1.65;margin:0}
+
