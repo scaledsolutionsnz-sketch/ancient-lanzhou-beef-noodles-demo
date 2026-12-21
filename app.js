@@ -271,11 +271,12 @@
       document.head.appendChild(l);
     });
   }
+  // The home values live on <html data-home-*>, so a location page (whose head
+  // carries its own title) can still put the home ones back on the chooser.
   function rememberHome() {
     if (HOME) return;
-    var d = document.querySelector('meta[name="description"]');
-    var og = $("#ogDesc");
-    HOME = { title: document.title, desc: d ? d.getAttribute("content") : "", ogDesc: og ? og.getAttribute("content") : "" };
+    var h = document.documentElement;
+    HOME = { title: h.getAttribute("data-home-title") || document.title, desc: h.getAttribute("data-home-desc") || "", ogDesc: h.getAttribute("data-home-og-desc") || "" };
   }
   function homeSEO() {
     rememberHome();

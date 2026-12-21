@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/:loc(auckland|christchurch)",
-      "destination": "/index.html"
+      "destination": "/:loc/en/index.html"
     },
     {
       "source": "/:loc(auckland|christchurch)/:lang(en|zh)",
-      "destination": "/index.html"
+      "destination": "/:loc/:lang/index.html"
     }
   ],
   "headers": [
