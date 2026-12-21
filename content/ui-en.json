@@ -70,7 +70,6 @@
     "explore_title": "Explore",
     "rights": "All rights reserved.",
     "made": "Auckland & Christchurch",
-    "disclaimer": "Menu, prices and photos shown are a working draft for demonstration.",
     "follow_title": "Follow us"
   },
   "switcher": {
@@ -79,7 +78,6 @@
     "auckland": "Auckland",
     "christchurch": "Christchurch"
   },
-  "draft_banner": "Working draft: Chinese copy is placeholder and menu content is illustrative until finalised.",
   "back_home": "Back to location select",
   "faq": {
     "kicker": "Questions",

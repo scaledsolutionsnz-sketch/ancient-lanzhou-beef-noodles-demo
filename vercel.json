@@ -1,5 +1,29 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/:loc(auckland|christchurch)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:loc(auckland|christchurch)/:lang(en|zh)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "ancient-lanzhou-beef-noodles-demo.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }

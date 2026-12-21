@@ -7,7 +7,6 @@
     "address_zh": "2 Morrow Street, Newmarket, Auckland 1023",
     "phone": "029 0400 1215",
     "phone_display": "029 0400 1215",
-    "email": "auckland@ancientlanzhou.co.nz",
     "maps_query": "Ancient Lanzhou Beef Noodles, 2 Morrow Street, Newmarket, Auckland 1023",
     "hours_en": [
       {
@@ -79,7 +78,12 @@
         "opens": "11:00",
         "closes": "14:30"
       }
-    ]
+    ],
+    "seo_title_en": "Ancient Lanzhou Beef Noodles Newmarket, Auckland | 上古金城",
+    "seo_desc_en": "Hand-pulled Lanzhou beef noodle soup at 2 Morrow Street, Newmarket, Auckland. See the menu, prices and opening hours, and order on Uber Eats or DoorDash.",
+    "seo_title_zh": "上古金城兰州牛肉面 奥克兰 Newmarket 店 | Ancient Lanzhou",
+    "seo_desc_zh": "上古金城手工兰州牛肉面，奥克兰 Newmarket 2 Morrow Street。查看菜单、价格和营业时间，也可通过 Uber Eats 或 DoorDash 点餐。",
+    "image": "/images/akl-store-1920.webp"
   },
   "christchurch": {
     "slug": "christchurch",
@@ -89,7 +93,6 @@
     "address_zh": "104 Riccarton Road, Riccarton, Christchurch 8041",
     "phone": "03 357 1199",
     "phone_display": "03 357 1199",
-    "email": "christchurch@ancientlanzhou.co.nz",
     "maps_query": "Ancient Lanzhou Beef Noodles, 104 Riccarton Road, Riccarton, Christchurch 8041",
     "hours_en": [
       {
@@ -139,6 +142,11 @@
         "opens": "11:00",
         "closes": "21:00"
       }
-    ]
+    ],
+    "seo_title_en": "Ancient Lanzhou Beef Noodles Riccarton, Christchurch | 上古金城",
+    "seo_desc_en": "Hand-pulled Lanzhou beef noodle soup at 104 Riccarton Road, Riccarton, Christchurch. See the menu, prices and opening hours, and order on Uber Eats or DoorDash.",
+    "seo_title_zh": "上古金城兰州牛肉面 基督城 Riccarton 店 | Ancient Lanzhou",
+    "seo_desc_zh": "上古金城手工兰州牛肉面，基督城 Riccarton 104 Riccarton Road。查看菜单、价格和营业时间，也可通过 Uber Eats 或 DoorDash 点餐。",
+    "image": "/images/chc-store-1920.webp"
   }
 }

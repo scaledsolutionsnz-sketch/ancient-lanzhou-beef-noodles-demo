@@ -5,6 +5,8 @@
   var LOCS = ["auckland", "christchurch"];
   var LANGS = ["en", "zh"];
   var LS_LOC = "al_loc", LS_LANG = "al_lang";
+  // The real address: canonical, hreflang and structured data always point here.
+  var SITE = "https://ancientlanzhou.co.nz";
 
   var cache = { ui: {}, locations: null, menus: {} };
   var state = { location: null, lang: "en" };
@@ -229,40 +231,76 @@
   }
   function structuredData() {
     var L = cache.locations[state.location], lang = state.lang, dict = ui();
-    var base = location.origin, url = base + routeUrl(state.location, lang);
+    var url = SITE + routeUrl(state.location, lang);
     var rest = {
       "@type": "Restaurant",
-      "@id": base + "/" + state.location + "#restaurant",
+      "@id": SITE + "/" + state.location + "#restaurant",
       "name": "Ancient Lanzhou Beef Noodles 上古金城 (" + L.name_en + ")",
       "url": url,
+      "image": SITE + L.image,
+      "logo": SITE + "/images/logo-emblem.png",
       "telephone": "+64" + L.phone.replace(/\s/g, "").replace(/^0/, ""),
       "servesCuisine": ["Chinese", "Lanzhou beef noodles", "Hand-pulled noodles"],
       "hasMenu": url + "#menu",
-      "acceptsReservations": false,
       "address": { "@type": "PostalAddress", "streetAddress": L.postal.street, "addressLocality": L.postal.locality, "addressRegion": L.postal.region, "postalCode": L.postal.code, "addressCountry": "NZ" },
       "geo": { "@type": "GeoCoordinates", "latitude": L.geo.lat, "longitude": L.geo.lng },
       "openingHoursSpecification": L.hours_spec.map(function (h) { return { "@type": "OpeningHoursSpecification", "dayOfWeek": h.days, "opens": h.opens, "closes": h.closes }; }),
-      "sameAs": ["https://www.instagram.com/ancientlanzhoubeef/"]
+      "sameAs": ["https://www.instagram.com/ancientlanzhoubeef/", "https://www.facebook.com/p/Ancient-Lanzhou-%E4%B8%8A%E5%8F%A4%E9%87%91%E5%9F%8E%E5%85%B0%E5%B7%9E%E7%89%9B%E8%82%89%E9%9D%A2-61585520755521/"]
     };
     var faq = { "@type": "FAQPage", "inLanguage": dict.html_lang, "mainEntity": faqItems().items.map(function (it) {
       return { "@type": "Question", "name": it.q, "acceptedAnswer": { "@type": "Answer", "text": it.a } };
     }) };
-    var el = $("#ld"); if (el) el.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [rest, faq] });
+    var el = $("#ld");
+    if (!el) { el = document.createElement("script"); el.type = "application/ld+json"; el.id = "ld"; document.head.appendChild(el); }
+    el.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [rest, faq] });
   }
 
-  /* ---------- SEO ---------- */
+  /* ---------- SEO ----------
+     Each location and language is its own page (/auckland/en, /auckland/zh,
+     /christchurch/en, /christchurch/zh) with its own title, description,
+     canonical and hreflang pair. The location chooser (/) keeps the home
+     values written in index.html. */
+  var HOME = null;
+  function setMeta(sel, attr, val) { var el = document.querySelector(sel); if (el) el.setAttribute(attr, val); }
+  function setAlternates(loc) {
+    $all('link[rel="alternate"][hreflang]').forEach(function (l) { l.parentNode.removeChild(l); });
+    if (!loc) return;
+    [["en", "en"], ["zh", "zh"], ["x-default", "en"]].forEach(function (p) {
+      var l = document.createElement("link");
+      l.rel = "alternate"; l.hreflang = p[0]; l.href = SITE + routeUrl(loc, p[1]);
+      document.head.appendChild(l);
+    });
+  }
+  function rememberHome() {
+    if (HOME) return;
+    var d = document.querySelector('meta[name="description"]');
+    var og = $("#ogDesc");
+    HOME = { title: document.title, desc: d ? d.getAttribute("content") : "", ogDesc: og ? og.getAttribute("content") : "" };
+  }
+  function homeSEO() {
+    rememberHome();
+    document.title = HOME.title;
+    setMeta('meta[name="description"]', "content", HOME.desc);
+    setMeta("#canonical", "href", SITE + "/");
+    setMeta("#ogUrl", "content", SITE + "/");
+    setMeta("#ogTitle", "content", HOME.title);
+    setMeta("#ogDesc", "content", HOME.ogDesc);
+    setAlternates(null);
+    var ld = $("#ld"); if (ld) ld.parentNode.removeChild(ld);
+  }
   function updateSEO() {
-    var dict = ui(), L = cache.locations[state.location];
-    var city = state.lang === "zh" ? L.name_zh : L.name_en;
-    var brand = dict.brand, cn = dict.brand_cn, tag = dict.tagline;
-    document.title = brand + " " + (state.lang === "zh" ? "" : "上古金城 ") + "· " + city + " | " + tag;
-    var descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute("content", brand + " · " + city + ": " + tag + ". " + (dict.menu.sub || "").replace(/\{city\}/g, city));
-    document.documentElement.lang = dict.html_lang;
-    var he = $("#hreflang-en"), hz = $("#hreflang-zh"), can = $("#canonical");
-    if (he) he.href = routeUrl(state.location, "en");
-    if (hz) hz.href = routeUrl(state.location, "zh");
-    if (can) can.href = routeUrl(state.location, state.lang);
+    rememberHome();
+    var L = cache.locations[state.location], zh = state.lang === "zh";
+    var title = zh ? L.seo_title_zh : L.seo_title_en, desc = zh ? L.seo_desc_zh : L.seo_desc_en;
+    var url = SITE + routeUrl(state.location, state.lang);
+    document.title = title;
+    setMeta('meta[name="description"]', "content", desc);
+    document.documentElement.lang = ui().html_lang;
+    setMeta("#canonical", "href", url);
+    setMeta("#ogUrl", "content", url);
+    setMeta("#ogTitle", "content", title);
+    setMeta("#ogDesc", "content", desc);
+    setAlternates(state.location);
   }
 
   /* ---------- master render ---------- */
@@ -295,6 +333,7 @@
     $("#entry").classList.remove("hidden");
     $("#site").hidden = true;
     document.documentElement.lang = state.lang;
+    homeSEO();
     window.scrollTo(0, 0);
   }
   function enterSite(loc, lang, push) {
@@ -365,7 +404,6 @@
     var mm = $("#mobileMenu");
     $("#burger").addEventListener("click", function () { mm.classList.toggle("open"); });
     $all("#mobileMenu a").forEach(function (a) { a.addEventListener("click", closeMobile); });
-    function noop() {}
     // back/forward
     window.addEventListener("popstate", function () {
       var r = parseRoute();
@@ -380,11 +418,13 @@
   loadCore().then(function () {
     wire();
     var r = parseRoute();
-    // Start language from the URL, then last choice, then browser, but always
-    // show the location + language chooser on every page load / refresh.
+    // Language from the URL, then last choice, then browser. A location
+    // address (/auckland/en) opens that restaurant's page straight away, so a
+    // link from Google or a refresh lands where it should; the chooser is the
+    // home page (/).
     state.lang = r.lang || savedLang();
-    if (r.location) state.location = r.location; // pre-select for the switcher
-    showEntry();
+    if (r.location) enterSite(r.location, state.lang, false);
+    else showEntry();
   }).catch(function (err) {
     console.error(err);
   }).finally(function () {

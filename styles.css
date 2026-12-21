@@ -1,4 +1,4 @@
-/* Ancient Lanzhou 上古金城 — bilingual, two-location restaurant site */
+/* Ancient Lanzhou 上古金城: bilingual, two-location restaurant site */
 :root{
   --bg:#140f0b;
   --bg-2:#1b1510;
@@ -97,11 +97,10 @@ body.lang-zh .loc-card-city{font-family:"Noto Serif SC",var(--cjk)}
 .loc-card-go svg{width:16px;height:16px;transition:transform .25s}
 .loc-card:hover .loc-card-go svg{transform:translateX(5px)}
 .loc-card:hover .loc-card-go{color:var(--gold-2)}
-.entry-foot{margin-top:36px;color:var(--muted-2);font-size:.78rem}
-
-/* ---------- Draft banner ---------- */
-#draft{background:var(--red);color:#f7ead9;font-size:.76rem;text-align:center;padding:7px 16px;letter-spacing:.02em;position:relative;z-index:3}
-#draft b{color:#fff}
+.entry-nap{margin:28px auto 0;max-width:760px;display:grid;gap:6px;color:var(--muted);font-size:.88rem;line-height:1.5}
+.entry-nap b{color:var(--ink);font-weight:600;margin-right:6px}
+.entry-nap a{color:var(--gold-2);white-space:nowrap}
+.entry-foot{margin-top:28px;color:var(--muted-2);font-size:.78rem}
 
 /* ---------- Nav ---------- */
 .nav{position:sticky;top:0;z-index:900;background:rgba(20,15,11,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft);transition:background .3s}

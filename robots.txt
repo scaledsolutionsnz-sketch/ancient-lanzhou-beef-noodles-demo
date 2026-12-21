@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ancientlanzhou.co.nz/sitemap.xml
